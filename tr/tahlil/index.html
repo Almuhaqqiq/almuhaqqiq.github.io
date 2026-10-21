@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>el-Muhakkik — İsnad tahlili</title>
+<meta name="description" content="Hadisin metnini girin; incelediğimiz hadisler arasında olup olmadığını öğrenin, raporunu ve isnad şemasını görün.">
+<link rel="alternate" hreflang="ar" href="https://almuhaqqiq.github.io/tahlil/">
+<link rel="alternate" hreflang="en" href="https://almuhaqqiq.github.io/en/tahlil/">
+<link rel="alternate" hreflang="tr" href="https://almuhaqqiq.github.io/tr/tahlil/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+</head>
+<body data-base="../" data-assets="../../" data-active="tahlil" id="top">
+
+<main>
+<div class="container page" style="gap:22px">
+
+  <div>
+    <h1 style="font-size:38px">İsnad tahlili</h1>
+    <p class="intro" style="margin-top:6px">Hadisin Arapça metnini yazın veya yapıştırın; incelediğimiz hadisler arasında arayıp raporunu ve isnad şemasını gösterelim. Bulamazsak bunu açıkça belirtiriz; kendiliğimizden hüküm vermeyiz.</p>
+  </div>
+
+  <form id="tahlil-form" class="form tl-form">
+    <div class="f-field">
+      <label for="tahlil-text">Hadisin Arapça metni (harekeli veya harekesiz, tamamı veya bir kısmı)</label>
+      <textarea id="tahlil-text" rows="5" dir="auto" lang="ar" placeholder="الصق نص الحديث هنا… (Arapça metni buraya yapıştırın)"></textarea>
+    </div>
+    <div class="f-actions"><button class="btn" type="submit">Tahlil et</button></div>
+  </form>
+
+  <div id="tahlil-out" aria-live="polite"></div>
+
+  <div class="hl dashed"><strong>Aracın sınırları:</strong> Yazdığınız metni yalnızca yayımlanmış incelemelerimizle karşılaştırır; sitenin usulüne göre henüz incelenmemiş bir hadis hakkında hüküm vermez. İncelemeler birer birer eklenmektedir.</div>
+
+</div>
+</main>
+
+<script src="../../assets/js/i18n-tr.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/data/hadith-index.js"></script>
+<script src="../../assets/js/isnad.js"></script>
+<script src="../../assets/js/tahlil.js"></script>
+</body>
+</html>

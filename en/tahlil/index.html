@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Muhaqqiq — Isnad analysis</title>
+<meta name="description" content="Enter the text of a hadith to see whether we have studied it, and view its report and isnad tree.">
+<link rel="alternate" hreflang="ar" href="https://almuhaqqiq.github.io/tahlil/">
+<link rel="alternate" hreflang="en" href="https://almuhaqqiq.github.io/en/tahlil/">
+<link rel="alternate" hreflang="tr" href="https://almuhaqqiq.github.io/tr/tahlil/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+</head>
+<body data-base="../" data-assets="../../" data-active="tahlil" id="top">
+
+<main>
+<div class="container page" style="gap:22px">
+
+  <div>
+    <h1 style="font-size:38px">Isnad analysis</h1>
+    <p class="intro" style="margin-top:6px">Type or paste the Arabic text of a hadith. We search the hadiths we have studied and show you the report and isnad tree. If it is not among them, we tell you so, and we do not issue a grading of our own accord.</p>
+  </div>
+
+  <form id="tahlil-form" class="form tl-form">
+    <div class="f-field">
+      <label for="tahlil-text">Arabic text of the hadith (with or without diacritics, in full or in part)</label>
+      <textarea id="tahlil-text" rows="5" dir="auto" lang="ar" placeholder="الصق نص الحديث هنا… (paste the Arabic text here)"></textarea>
+    </div>
+    <div class="f-actions"><button class="btn" type="submit">Analyse</button></div>
+  </form>
+
+  <div id="tahlil-out" aria-live="polite"></div>
+
+  <div class="hl dashed"><strong>The tool’s limits:</strong> it matches your text against our published studies only, and does not grade any hadith not yet studied by the site’s methodology. Studies are added one at a time.</div>
+
+</div>
+</main>
+
+<script src="../../assets/js/i18n-en.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/data/hadith-index.js"></script>
+<script src="../../assets/js/isnad.js"></script>
+<script src="../../assets/js/tahlil.js"></script>
+</body>
+</html>

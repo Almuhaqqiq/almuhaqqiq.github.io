@@ -65,7 +65,7 @@ main { flex: 1; }
 .main-nav a:hover { color: var(--gold); }
 .main-nav a.active { color: var(--gold); font-weight: 700; border-bottom-color: var(--gold); }
 
-a.tool-soon { text-decoration: none; color: inherit; }
+a.tool-soon { text-decoration: none; color: var(--pale); }
 .tool-soon {
   display: flex; align-items: center; gap: 8px; border: 1px solid var(--gold);
   border-radius: 22px; padding: 7px 14px; color: var(--pale); font-size: 14px;
@@ -98,7 +98,7 @@ a.tool-soon { text-decoration: none; color: inherit; }
 .section-head a { font-size: 16px; color: var(--gold-dark); }
 
 .notice {
-  background: var(--panel); border: 1px solid var(--gold); border-right: 6px solid var(--gold);
+  background: var(--panel); border: 1px solid var(--gold); border-inline-start: 6px solid var(--gold);
   border-radius: 6px; padding: 22px 26px;
 }
 .notice-title { font-family: var(--font-head); font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
@@ -160,7 +160,7 @@ a.tool-soon { text-decoration: none; color: inherit; }
 .research-card .status { display: flex; align-items: center; gap: 8px; }
 .research-card .status .dot { width: 11px; height: 11px; border-radius: 50%; }
 .research-card .status .label { font-size: 14px; font-weight: 600; }
-.research-card .status .demo-badge { margin-right: auto; }
+.research-card .status .demo-badge { margin-inline-start: auto; }
 .research-card .r-title { font-family: var(--font-head); font-weight: 700; font-size: 20px; color: var(--navy); line-height: 1.6; }
 .research-card .r-sub { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
 .research-card.green .dot { background: var(--green); }
@@ -176,6 +176,21 @@ a.tool-soon { text-decoration: none; color: inherit; }
 .banner .b-desc { font-size: 17px; color: var(--pale); }
 .banner .b-go { font-size: 19px; color: var(--gold); font-weight: 600; }
 .banner:hover .b-go { color: #fff; }
+
+/* ---------- النسخ الأجنبية (en/ وtr/) ---------- */
+/* زر تبديل اللغة في الشريط العلوي */
+.lang-links { display: flex; gap: 8px; }
+.lang-switch { color: var(--gold); font-size: 14px; font-weight: 600; border: 1px solid var(--gold); border-radius: 22px; padding: 6px 14px; }
+.lang-switch:hover { background: var(--gold); color: var(--navy); }
+html:not([lang="ar"]) { --font-body: Georgia, 'Times New Roman', 'Noto Naskh Arabic', serif; --font-head: Georgia, 'Times New Roman', 'Amiri', serif; }
+html:not([lang="ar"]) body { line-height: 1.7; }
+html:not([lang="ar"]) .brand-name { font-size: 30px; }
+/* النص العربي داخل الصفحات الأجنبية (لفظ الحديث والإسناد وأقوال الأئمة) */
+html:not([lang="ar"]) [lang="ar"] { font-family: 'Noto Naskh Arabic', serif; line-height: 1.9; }
+html:not([lang="ar"]) .quote[lang="ar"], html:not([lang="ar"]) .matn[lang="ar"] { font-family: 'Amiri', serif; }
+/* ترجمة المعنى تحت النص العربي */
+.tr-meaning { margin: 8px 0 0; font-size: 16px; color: var(--text-soft); }
+.tr-meaning .tr-label { display: block; font-size: 13px; font-weight: 700; color: var(--gold-dark); letter-spacing: .2px; }
 
 /* ---------- الهاتف ---------- */
 @media (max-width: 900px) {

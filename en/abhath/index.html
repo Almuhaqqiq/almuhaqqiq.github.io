@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Muhaqqiq — Studies</title>
+<meta name="description" content="Al-Muhaqqiq’s isnad studies, searchable by wording and filterable by grading, source tier and topic.">
+<link rel="alternate" hreflang="ar" href="https://almuhaqqiq.github.io/abhath/">
+<link rel="alternate" hreflang="en" href="https://almuhaqqiq.github.io/en/abhath/">
+<link rel="alternate" hreflang="tr" href="https://almuhaqqiq.github.io/tr/abhath/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+</head>
+<body data-base="../" data-active="abhath">
+
+<main>
+<div class="container page" data-filter-scope>
+
+  <h1>Studies</h1>
+
+  <form class="searchbar" role="search" onsubmit="return false">
+    <label for="q">Search the matn or its opening words (taraf):</label>
+    <input id="q" type="search" data-search placeholder="Type any part of the hadith…" autocomplete="off" dir="auto">
+    <button type="submit" class="btn-solid">Search</button>
+  </form>
+
+  <div class="filterbox">
+    <div class="filter-row" data-filter-group="verdict">
+      <span class="filter-label">Grading according to our methodology:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">All</button>
+      <button type="button" class="chip c-green" data-value="green">Sahih li-dhatihi</button>
+      <button type="button" class="chip c-grey" data-value="white">Maqbul, not authentic in its own right</button>
+      <button type="button" class="chip c-yellow" data-value="yellow">Not acceptable</button>
+      <button type="button" class="chip c-red" data-value="red">Mawdu‘ or baseless</button>
+    </div>
+    <div class="filter-row" data-filter-group="tier">
+      <span class="filter-label">Source tier:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-value="bukhari">In al-Bukhari (recension of Abu Dharr)</button>
+      <button type="button" class="chip" data-value="muwatta">In the Muwatta’ but not al-Bukhari</button>
+      <button type="button" class="chip" data-value="muslim">Found only in Muslim</button>
+      <button type="button" class="chip" data-value="sunan">Found only in the Sunan</button>
+      <button type="button" class="chip" data-value="other">Found only in other sources</button>
+    </div>
+    <div class="filter-row" data-filter-group="topic">
+      <span class="filter-label">Topic:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-value="aqida">Creed (‘aqida)</button>
+      <button type="button" class="chip" data-value="fadail">Merits (fada’il)</button>
+      <button type="button" class="chip" data-value="ibadat">Worship (‘ibadat)</button>
+      <button type="button" class="chip" data-value="fitan">Tribulations (fitan)</button>
+      <button type="button" class="chip" data-value="sira">Prophetic biography (sira)</button>
+    </div>
+  </div>
+
+  <div class="result-bar">
+    <span>Results: <b data-count>3</b> studies</span>
+    <a href="mashhura/">Popular hadiths not established according to our methodology →</a>
+  </div>
+
+  <div class="list">
+    <!-- لإضافة بحث جديد: انسخ بطاقة كاملة، وغيّر data-verdict (green/white/yellow/red) و data-tier و data-topic والرابط والنص -->
+
+    <a class="row-card v-green" href="innama-al-amal/" data-item data-verdict="green" data-tier="bukhari" data-topic="" data-keys="إنما الأعمال بالنيات innama al-a'mal bil-niyyat bi-l-niyyat actions intentions intention niyya hijra">
+      <span class="dot"></span>
+      <div class="r-main">
+        <div class="r-title"><span lang="ar" dir="rtl">«إنما الأعمال بالنيات»</span></div>
+        <div class="r-sub">The hadith of ‘Umar ibn al-Khattab (may Allah be pleased with him) on intention and hijra</div>
+      </div>
+      <div class="r-side"><span class="r-verdict">Sahih li-dhatihi according to our methodology</span><span class="tier">In al-Bukhari (recension of Abu Dharr)</span></div>
+    </a>
+
+    <a class="row-card v-yellow placeholder" href="misal/" data-item data-verdict="yellow" data-tier="muslim" data-topic="fitan">
+      <span class="dot"></span>
+      <div class="r-main">
+        <div class="r-title">The addition <span lang="ar" dir="rtl">«وإن ضُرب ظهرك وأُخذ مالك»</span> <span class="demo-badge">Sample</span></div>
+        <div class="r-sub">From the hadith of Hudhayfa ibn al-Yaman on adhering to the main body of Muslims (al-jama‘a)</div>
+      </div>
+      <div class="r-side"><span class="r-verdict">Not acceptable according to our methodology</span><span class="tier">Found only in Muslim</span></div>
+    </a>
+
+    <a class="row-card v-green placeholder" href="misal/" data-item data-verdict="green" data-tier="bukhari" data-topic="fitan">
+      <span class="dot"></span>
+      <div class="r-main">
+        <div class="r-title"><span lang="ar" dir="rtl">«تلزم جماعة المسلمين وإمامهم»</span> <span class="demo-badge">Sample</span></div>
+        <div class="r-sub">The core of Hudhayfa’s hadith on the tribulations</div>
+      </div>
+      <div class="r-side"><span class="r-verdict">Sahih li-dhatihi according to our methodology</span><span class="tier">In al-Bukhari (recension of Abu Dharr)</span></div>
+    </a>
+
+    <a class="row-card v-yellow placeholder" href="misal/" data-item data-verdict="yellow" data-tier="other" data-topic="">
+      <span class="dot"></span>
+      <div class="r-main">
+        <div class="r-title">The hadith of Bishr al-Ghanawi <span class="demo-badge">Sample</span></div>
+        <div class="r-sub">Its pivot narrator (madar) is ‘Ubayd ibn Bishr — of unknown standing (majhul al-hal)</div>
+      </div>
+      <div class="r-side"><span class="r-verdict">Not acceptable according to our methodology</span><span class="tier">Found only in other sources</span></div>
+    </a>
+  </div>
+
+  <div class="soon-msg" data-soon hidden>The first studies are in preparation and will be published here soon.</div>
+  <div class="empty-msg" data-empty hidden>No matching studies. Try removing some filters or changing your search terms.</div>
+
+</div>
+</main>
+
+<script src="../../assets/js/i18n-en.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

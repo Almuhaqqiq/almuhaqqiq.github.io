@@ -11,6 +11,14 @@
   var D = window.ISNAD;
   if (!D) return;
   var NAR = D.narrators || {};
+  // في الصفحات الأجنبية: عبارات الواجهة تُترجم، وبيانات الأسانيد تبقى عربية بوسم lang/dir
+  var T = window.MuhaqqiqT || function (s) { return s; };
+  var LANG = document.documentElement.getAttribute('lang') || 'ar';
+  var AR = LANG === 'ar' ? '' : ' lang="ar" dir="rtl"';
+  function count(n) {
+    if (LANG !== 'ar') return n + ' ' + T(n === 1 ? 'طريق' : 'طرق');
+    return n + (n === 1 ? ' طريق' : n === 2 ? ' طريقان' : n <= 10 ? ' طرق' : ' طريقًا');
+  }
 
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -37,7 +45,7 @@
   function narNode(name, extraBadges, extraCls) {
     var d = NAR[name];
     var badges = (extraBadges || []).slice();
-    if (!d) return node('exempt' + (extraCls || ''), name, 'لم يُدرج حكمه بعد', badges);
+    if (!d) return node('exempt' + (extraCls || ''), name, T('لم يُدرج حكمه بعد'), badges);
     (d.flags || []).forEach(function (f) { badges.push(f); });
     var sub = d.v + (d.m ? ' — ' + d.m : '');
     return node((d.cls || 'exempt') + (extraCls || ''), d.full || name, sub, badges);
@@ -51,11 +59,11 @@
   var WD = D.wording || [];
   function wordingBox(i) {
     var w = WD[i]; if (!w) return '';
-    var h = '<div class="matn-box"><b>لفظ هذا الطريق</b>';
-    if (w.mt) h += '<p class="quote">' + esc(w.mt) + '</p>';
-    else h += '<p class="small-note">هذا هو لفظ المرجع نفسه (البخاري رقم ١ برواية أبي ذر).</p>';
+    var h = '<div class="matn-box"><b>' + T('لفظ هذا الطريق') + '</b>';
+    if (w.mt) h += '<p class="quote"' + AR + '>' + esc(w.mt) + '</p>';
+    else h += '<p class="small-note">' + T('هذا هو لفظ المرجع نفسه (البخاري رقم ١ برواية أبي ذر).') + '</p>';
     if (w.df && w.df.length) {
-      h += '<b>الفروق عن لفظ المرجع:</b><ul class="diff-list">';
+      h += '<b>' + T('الفروق عن لفظ المرجع:') + '</b><ul class="diff-list"' + AR + '>';
       w.df.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
       h += '</ul>';
     }
@@ -73,7 +81,7 @@
       h += edge(l[1]);
       h += last ? node('book', l[0], p.ref, (WD[D.paths.indexOf(p)] && WD[D.paths.indexOf(p)].sh) ? ['لفظه: ' + WD[D.paths.indexOf(p)].sh] : []) : narNode(l[0]);
     });
-    return '<div class="tree-scroll"><div class="tree">' + h + '</div></div>';
+    return '<div class="tree-scroll"><div class="tree"' + AR + '>' + h + '</div></div>';
   }
 
   /* ---------- 2 و3) شجرة جامعة لمجموعة طرق: دمج العقد المتطابقة الاسم بعد المدار ---------- */
@@ -102,7 +110,7 @@
       });
       return h + '</div>';
     }
-    var h2 = '<div class="tree">';
+    var h2 = '<div class="tree"' + AR + '>';
     D.top.forEach(function (t, i) {
       if (i > 0) h2 += edge(ups[i - 1].join(' / '));
       h2 += topNode(t);
@@ -127,7 +135,7 @@
     var s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
     s.onload = cb;
-    s.onerror = function () { alert('تعذّر تحميل أداة التصوير. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.'); };
+    s.onerror = function () { alert(T('تعذّر تحميل أداة التصوير. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.')); };
     document.head.appendChild(s);
   }
   function exportTree(box, kind) {
@@ -147,7 +155,7 @@
             setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
           }, mime, 0.92);
         })
-        .catch(function () { alert('تعذّر إنشاء الصورة.'); })
+        .catch(function () { alert(T('تعذّر إنشاء الصورة.')); })
         .then(function () {
           tree.style.zoom = z; tree.style.width = oldW; box.style.overflow = oldO;
           btns.forEach(function (b) { b.disabled = false; });
@@ -158,7 +166,7 @@
     if (box.parentNode.querySelector('.zoom-bar')) return;
     var bar = document.createElement('div');
     bar.className = 'zoom-bar';
-    bar.innerHTML = '<button type="button" data-z="in">＋ تكبير</button><button type="button" data-z="out">－ تصغير</button><button type="button" data-z="fit">ملاءمة العرض</button><button type="button" data-z="full">حجم كامل</button><button type="button" data-z="png">⬇ PNG</button><button type="button" data-z="jpg">⬇ JPEG</button><span class="zoom-lab"></span>';
+    bar.innerHTML = '<button type="button" data-z="in">＋ ' + T('تكبير') + '</button><button type="button" data-z="out">－ ' + T('تصغير') + '</button><button type="button" data-z="fit">' + T('ملاءمة العرض') + '</button><button type="button" data-z="full">' + T('حجم كامل') + '</button><button type="button" data-z="png">⬇ PNG</button><button type="button" data-z="jpg">⬇ JPEG</button><span class="zoom-lab"></span>';
     box.parentNode.insertBefore(bar, box);
     bar.addEventListener('click', function (e) {
       var z = e.target.getAttribute && e.target.getAttribute('data-z'); if (!z) return;
@@ -206,20 +214,20 @@
     var out = '';
     order.forEach(function (g, gi) {
       var items = groups[g];
-      var cnt = items.length + (items.length === 1 ? ' طريق' : items.length === 2 ? ' طريقان' : items.length <= 10 ? ' طرق' : ' طريقًا');
-      out += '<details class="bk-group"' + (gi === 0 ? ' open' : '') + '><summary>' + esc(g) + ' <small>(' + cnt + ')</small></summary>';
+      var cnt = count(items.length);
+      out += '<details class="bk-group"' + (gi === 0 ? ' open' : '') + '><summary><span' + AR + '>' + esc(g) + '</span> <small>(' + cnt + ')</small></summary>';
       if (items.length > 1) {
-        out += '<details class="path-one merged-one" open><summary><b>المشجرة الكبيرة لطرق ' + esc(g) + '</b></summary>' +
+        out += '<details class="path-one merged-one" open><summary><b>' + T('المشجرة الكبيرة لطرق') + ' <span' + AR + '>' + esc(g) + '</span></b></summary>' +
           '<div class="path-body"><div class="tree-scroll">' + mergedHtml(items) + '</div>' +
-          '<div class="small-note">تجمع طرق هذا الكتاب وحده (' + cnt + ')، وتُدمج فيها العقد المتطابقة الاسم كما وردت في النص.</div></div></details>';
+          '<div class="small-note">' + T('تجمع طرق هذا الكتاب وحده') + ' (' + cnt + ')' + T('، وتُدمج فيها العقد المتطابقة الاسم كما وردت في النص.') + '</div></div></details>';
       } else {
-        out += '<div class="small-note" style="padding:0 4px 10px">لهذا الكتاب طريق واحد، فمشجرته الكبيرة هي نفسها مشجرة الطريق أدناه.</div>';
+        out += '<div class="small-note" style="padding:0 4px 10px">' + T('لهذا الكتاب طريق واحد، فمشجرته الكبيرة هي نفسها مشجرة الطريق أدناه.') + '</div>';
       }
       items.forEach(function (p) {
-        out += '<details class="path-one"' + (items.length === 1 ? ' open' : '') + '><summary>' + esc(p.title) + '</summary>' +
+        out += '<details class="path-one"' + (items.length === 1 ? ' open' : '') + '><summary><span' + AR + '>' + esc(p.title) + '</span></summary>' +
           '<div class="path-body">' + pathHtml(p) + wordingBox(D.paths.indexOf(p)) +
-          '<div class="src-line">' + esc(p.src) + '</div>' +
-          (p.note ? '<div class="small-note">' + esc(p.note) + '</div>' : '') +
+          '<div class="src-line"' + AR + '>' + esc(p.src) + '</div>' +
+          (p.note ? '<div class="small-note"' + AR + '>' + esc(p.note) + '</div>' : '') +
           '</div></details>';
       });
       out += '</details>';
@@ -242,9 +250,9 @@
     var wr = '';
     D.paths.forEach(function (p, i) {
       var w = WD[i]; if (!w) return;
-      wr += '<tr><td class="strong">' + esc(p.title) + '</td><td>' + esc(w.sh) + '</td><td>' + (w.df.length ? '<ul class="diff-list">' + w.df.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '—') + '</td></tr>';
+      wr += '<tr><td class="strong"' + AR + '>' + esc(p.title) + '</td><td' + AR + '>' + esc(w.sh) + '</td><td' + AR + '>' + (w.df.length ? '<ul class="diff-list">' + w.df.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '—') + '</td></tr>';
     });
-    wdEl.innerHTML = '<div class="table-wrap"><table class="tbl"><thead><tr><th>الطريق</th><th>وسم اللفظ</th><th>الفروق عن لفظ المرجع</th></tr></thead><tbody>' + wr + '</tbody></table></div>';
+    wdEl.innerHTML = '<div class="table-wrap"><table class="tbl"><thead><tr><th>' + T('الطريق') + '</th><th>' + T('وسم اللفظ') + '</th><th>' + T('الفروق عن لفظ المرجع') + '</th></tr></thead><tbody>' + wr + '</tbody></table></div>';
   }
 
   /* ---------- جدول الرواة (أحكامهم ومصادرها) ---------- */
@@ -255,11 +263,11 @@
       var d = NAR[name];
       if (!d || seen[name]) return;
       if (seen[d.full]) return; seen[d.full] = true;
-      rows += '<tr><td class="strong">' + esc(d.full || name) + '</td><td>' + esc(d.v) + '</td><td>' + esc(d.m || '') + '</td><td>' + esc((d.flags || []).join('، ')) + '</td><td>' + esc(d.src || '') + '</td></tr>';
+      rows += '<tr><td class="strong"' + AR + '>' + esc(d.full || name) + '</td><td' + AR + '>' + esc(d.v) + '</td><td' + AR + '>' + esc(d.m || '') + '</td><td' + AR + '>' + esc((d.flags || []).join('، ')) + '</td><td' + AR + '>' + esc(d.src || '') + '</td></tr>';
     }
     D.top.forEach(function (t) { addRow(t.n); });
     D.paths.forEach(function (p) { p.low.forEach(function (l, i) { if (i < p.low.length - 1) addRow(l[0]); }); });
-    tableEl.innerHTML = '<div class="table-wrap"><table class="tbl"><thead><tr><th>الراوي</th><th>الحكم (للعلم)</th><th>الطبقة والوفاة</th><th>تنبيهات</th><th>المصدر</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    tableEl.innerHTML = '<div class="table-wrap"><table class="tbl"><thead><tr><th>' + T('الراوي') + '</th><th>' + T('الحكم (للعلم)') + '</th><th>' + T('الطبقة والوفاة') + '</th><th>' + T('تنبيهات') + '</th><th>' + T('المصدر') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
   }
   window.MuhaqqiqTrees = { render: run };

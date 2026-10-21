@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>el-Muhakkik — Râviler fihristi</title>
+<meta name="description" content="el-Muhakkik’in incelediği râvilerin fihristi ve usulümüze göre her biri hakkında verilen hüküm.">
+<link rel="alternate" hreflang="ar" href="https://almuhaqqiq.github.io/ruwat/">
+<link rel="alternate" hreflang="en" href="https://almuhaqqiq.github.io/en/ruwat/">
+<link rel="alternate" hreflang="tr" href="https://almuhaqqiq.github.io/tr/ruwat/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+</head>
+<body data-base="../" data-active="ruwat" data-footer="Sitedeki her râvi ismi, o râvinin kartına açılan bir bağlantıdır">
+
+<main>
+<div class="container page" data-filter-scope>
+
+  <div>
+    <h1 style="font-size:38px">Râviler fihristi</h1>
+    <p class="intro" style="margin-top:6px">Sitedeki incelemelerde durumlarını incelediğimiz râviler ve usulümüze göre her biri hakkında verilen hüküm. Râvinin kartını açmak için ismine tıklayın.</p>
+  </div>
+
+  <form class="searchbar" role="search" onsubmit="return false">
+    <label for="qf">Râvi ara:</label>
+    <input id="qf" type="search" data-search placeholder="İsim, künye, lakap veya nisbeyle…" autocomplete="off" dir="auto">
+    <button type="submit" class="btn-solid">Ara</button>
+  </form>
+
+  <div class="filterbox">
+    <div class="filter-row" data-filter-group="verdict">
+      <span class="filter-label">Usulümüze göre hüküm:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">Tümü</button>
+      <button type="button" class="chip" data-value="thiqa">Sika</button>
+      <button type="button" class="chip" data-value="up">Muhtelefün fîh – ta‘dîli râcih</button>
+      <button type="button" class="chip" data-value="down">Muhtelefün fîh – cerhi râcih</button>
+      <button type="button" class="chip" data-value="bad">Mecrûh</button>
+      <button type="button" class="chip" data-value="unknown">Mechûl</button>
+    </div>
+    <div class="filter-row" data-filter-group="alert">
+      <span class="filter-label">Uyarılar:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">Tümü</button>
+      <button type="button" class="chip" data-value="kufi">Kûfeli</button>
+      <button type="button" class="chip" data-value="mudalis">Müdellis</button>
+      <button type="button" class="chip" data-value="mukhtalit">Muhtelit</button>
+      <button type="button" class="chip" data-value="weak">Hafızası kötü</button>
+      <button type="button" class="chip" data-value="bidah">Bid‘atla itham edilmiş</button>
+      <button type="button" class="chip" data-value="none">Uyarı yok</button>
+    </div>
+    <div class="filter-row" data-filter-group="century">
+      <span class="filter-label">Asır:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">Tümü</button>
+      <button type="button" class="chip" data-value="1">Birinci</button>
+      <button type="button" class="chip" data-value="2">İkinci</button>
+      <button type="button" class="chip" data-value="3">Üçüncü</button>
+      <button type="button" class="chip" data-value="4">Dördüncü ve sonrası</button>
+    </div>
+    <div class="filter-note">“Kûfeli”, “müdellis” ve “muhtelit” ifadeleri <strong style="color:var(--navy)">hüküm değil, uyarıdır</strong>; ismin yanındaki işaretin rengi, râvinin isnad şemasındaki düğüm rengidir.</div>
+  </div>
+
+  <div class="result-bar">
+    <span>Sonuç: <b data-count>2</b> râvi</span>
+    <span style="font-size:14px;color:#6a6a62">Alfabetik sırayla</span>
+  </div>
+
+  <div>
+    <div class="rawi-head"><span>İşaret</span><span>Râvi</span><span>Tabaka ve vefat</span><span>Uyarılar</span><span>Hüküm</span><span style="text-align:center">İncelemeler</span></div>
+    <div class="list" style="gap:10px;margin-top:10px">
+      <!-- Râvi eklemek için: bir satırı bütünüyle kopyalayın; data-verdict, data-alert, data-century, metin ve işaretin (mark) rengini düğüm rengine göre değiştirin -->
+
+      <a class="rawi-row placeholder" href="misal/" data-item data-verdict="up" data-alert="kufi" data-century="3" data-keys="Zeyd b. Hubâb el-Uklî Kûfeli Zayd ibn al-Hubab muhtelefün fih">
+        <span class="mark" style="background:#6a3aaa;border-color:#9b59b6"></span>
+        <span><span class="r-name"><span lang="ar" dir="rtl">زيد بن الحُبَاب العُكْلي</span> <span class="demo-badge">Örnek gösterim</span></span><span class="r-kunya">el-Uklî, el-Kûfî</span></span>
+        <span class="r-tab">Dokuzuncu tabaka<br>ö. 203 h.</span>
+        <span class="alerts"><span class="alert-tag alert-kufi">Kûfeli</span></span>
+        <span class="r-judg j-up">Muhtelefün fîh – ta‘dîli râcih<small>usulümüze göre</small></span>
+        <span class="r-cnt">—</span>
+      </a>
+
+      <a class="rawi-row placeholder" href="misal/" data-item data-verdict="unknown" data-alert="none" data-century="" data-keys="Ubeyd b. Bişr Bişr el-Ganevî Ubayd ibn Bishr">
+        <span class="mark" style="background:#c94040;border-color:#a02020"></span>
+        <span><span class="r-name"><span lang="ar" dir="rtl">عُبَيد بن بِشر</span> <span class="demo-badge">Örnek gösterim</span></span><span class="r-kunya">Bişr el-Ganevî hadisinin medârı</span></span>
+        <span class="r-tab">—</span>
+        <span class="alerts">Uyarı yok</span>
+        <span class="r-judg j-bad">Mechûl<small>usulümüze göre</small></span>
+        <span class="r-cnt">1</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="soon-msg" data-soon hidden>İncelemelerde durumları ele alınan râviler, ilk inceleme yayımlandığında buraya eklenecek.</div>
+  <div class="empty-msg" data-empty hidden>Eşleşen râvi bulunamadı. Süzgeçleri azaltmayı veya arama kelimesini değiştirmeyi deneyin.</div>
+
+</div>
+</main>
+
+<script src="../../assets/js/i18n-tr.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

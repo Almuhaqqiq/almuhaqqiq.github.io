@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>el-Muhakkik — İncelemeler</title>
+<meta name="description" content="el-Muhakkik’in hadis isnadları üzerine incelemeleri; kelimeyle arama ve hükme, kaynak basamağına ve konuya göre süzme imkânıyla.">
+<link rel="alternate" hreflang="ar" href="https://almuhaqqiq.github.io/abhath/">
+<link rel="alternate" hreflang="en" href="https://almuhaqqiq.github.io/en/abhath/">
+<link rel="alternate" hreflang="tr" href="https://almuhaqqiq.github.io/tr/abhath/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+</head>
+<body data-base="../" data-active="abhath">
+
+<main>
+<div class="container page" data-filter-scope>
+
+  <h1>İncelemeler</h1>
+
+  <form class="searchbar" role="search" onsubmit="return false">
+    <label for="q">Hadisin metninde veya baş kısmında (taraf) arayın:</label>
+    <input id="q" type="search" data-search placeholder="Hadisin bir kısmını yazın…" autocomplete="off" dir="auto">
+    <button type="submit" class="btn-solid">Ara</button>
+  </form>
+
+  <div class="filterbox">
+    <div class="filter-row" data-filter-group="verdict">
+      <span class="filter-label">Usulümüze göre hüküm:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">Tümü</button>
+      <button type="button" class="chip c-green" data-value="green">Sahîh li-zâtihî</button>
+      <button type="button" class="chip c-grey" data-value="white">Makbûl, kendi başına sahih değil</button>
+      <button type="button" class="chip c-yellow" data-value="yellow">Makbûl değil</button>
+      <button type="button" class="chip c-red" data-value="red">Mevzû veya aslı yok</button>
+    </div>
+    <div class="filter-row" data-filter-group="tier">
+      <span class="filter-label">Kaynak basamağı:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">Tümü</button>
+      <button type="button" class="chip" data-value="bukhari">Ebû Zer rivayetiyle Buhârî’de</button>
+      <button type="button" class="chip" data-value="muwatta">Buhârî’de yok, Muvatta’da var</button>
+      <button type="button" class="chip" data-value="muslim">Yalnızca Müslim’de</button>
+      <button type="button" class="chip" data-value="sunan">Yalnızca Sünen’lerde</button>
+      <button type="button" class="chip" data-value="other">Yalnızca diğer kaynaklarda</button>
+    </div>
+    <div class="filter-row" data-filter-group="topic">
+      <span class="filter-label">Konu:</span>
+      <button type="button" class="chip on" data-value="" aria-pressed="true">Tümü</button>
+      <button type="button" class="chip" data-value="aqida">Akaid</button>
+      <button type="button" class="chip" data-value="fadail">Fezâil</button>
+      <button type="button" class="chip" data-value="ibadat">İbadât</button>
+      <button type="button" class="chip" data-value="fitan">Fiten</button>
+      <button type="button" class="chip" data-value="sira">Siyer</button>
+    </div>
+  </div>
+
+  <div class="result-bar">
+    <span>Sonuç: <b data-count>3</b> inceleme</span>
+    <a href="mashhura/">Usulümüze göre sabit olmayan meşhur hadisler →</a>
+  </div>
+
+  <div class="list">
+    <!-- Yeni inceleme eklemek için: bir kartı bütünüyle kopyalayın; data-verdict (green/white/yellow/red), data-tier, data-topic, bağlantı ve metni değiştirin -->
+
+    <a class="row-card v-green" href="innama-al-amal/" data-item data-verdict="green" data-tier="bukhari" data-topic="" data-keys="إنما الأعمال بالنيات innama al-a'mal bil-niyyat actions intentions niyya ameller niyetlere göredir niyet hicret innemel amalü binniyyat">
+      <span class="dot"></span>
+      <div class="r-main">
+        <div class="r-title"><span lang="ar" dir="rtl">«إنما الأعمال بالنيات»</span></div>
+        <div class="r-sub">Ömer b. Hattâb’ın (radıyallahu anh) niyet ve hicret hakkındaki hadisi</div>
+      </div>
+      <div class="r-side"><span class="r-verdict">Usulümüze göre sahîh li-zâtihî</span><span class="tier">Ebû Zer rivayetiyle Buhârî’de</span></div>
+    </a>
+
+    <a class="row-card v-yellow placeholder" href="misal/" data-item data-verdict="yellow" data-tier="muslim" data-topic="fitan">
+      <span class="dot"></span>
+      <div class="r-main">
+        <div class="r-title"><span lang="ar" dir="rtl">«وإن ضُرب ظهرك وأُخذ مالك»</span> ziyadesi <span class="demo-badge">Örnek gösterim</span></div>
+        <div class="r-sub">Huzeyfe b. Yemân’ın cemaate bağlılık hakkındaki hadisinden</div>
+      </div>
+      <div class="r-side"><span class="r-verdict">Usulümüze göre makbûl değil</span><span class="tier">Yalnızca Müslim’de</span></div>
+    </a>
+
+    <a class="row-card v-green placeholder" href="misal/" data-item data-verdict="green" data-tier="bukhari" data-topic="fitan">
+      <span class="dot"></span>
+      <div class="r-main">
+        <div class="r-title"><span lang="ar" dir="rtl">«تلزم جماعة المسلمين وإمامهم»</span> <span class="demo-badge">Örnek gösterim</span></div>
+        <div class="r-sub">Huzeyfe’nin fitnelerle ilgili hadisinin aslı</div>
+      </div>
+      <div class="r-side"><span class="r-verdict">Usulümüze göre sahîh li-zâtihî</span><span class="tier">Ebû Zer rivayetiyle Buhârî’de</span></div>
+    </a>
+
+    <a class="row-card v-yellow placeholder" href="misal/" data-item data-verdict="yellow" data-tier="other" data-topic="">
+      <span class="dot"></span>
+      <div class="r-main">
+        <div class="r-title">Bişr el-Ganevî hadisi <span class="demo-badge">Örnek gösterim</span></div>
+        <div class="r-sub">Medârı Ubeyd b. Bişr’dir — mechûlü’l-hâl</div>
+      </div>
+      <div class="r-side"><span class="r-verdict">Usulümüze göre makbûl değil</span><span class="tier">Yalnızca diğer kaynaklarda</span></div>
+    </a>
+  </div>
+
+  <div class="soon-msg" data-soon hidden>İlk incelemeler hazırlanıyor; yakında burada yayımlanacak.</div>
+  <div class="empty-msg" data-empty hidden>Eşleşen inceleme bulunamadı. Süzgeçleri azaltmayı veya arama kelimesini değiştirmeyi deneyin.</div>
+
+</div>
+</main>
+
+<script src="../../assets/js/i18n-tr.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
